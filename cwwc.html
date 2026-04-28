@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <link rel="icon" type="image/png" href="/images/leaf.png">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TLC ✦ CWWC Style Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Playfair+Display:ital,wght@1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #14180e;
+      --bg-card:   #1f2617;
+      --nav-bg:    #1a2210;
+      --gold:      #b2c94c;
+      --gold-light:#a4e27a;
+      --cream:     #f5f0e8;
+      --text:      #d4cebc;
+      --muted:     #8a8a72;
+      --border:    rgba(153, 201, 76, 0.2);
+      --radius:    10px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      background-image: url(/images/background.png);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+      cursor: url("/images/cursor.png") 16 16, auto;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 28, 11, 0.742);
+      pointer-events: none;
+      z-index: 0;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    nav, header, section, footer, main { position: relative; z-index: 1; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 40px; max-width: 1000px; margin: 0 auto;
+    }
+    .nav-logo { display: block; height: 44px; width: auto; }
+    .nav-links {
+      display: flex; gap: 36px; list-style: none;
+      font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text);
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    /* CONTAINER */
+    .container { max-width: 780px; margin: 0 auto; padding: 0 32px; }
+
+    /* BREADCRUMB */
+    .breadcrumb {
+      padding: 28px 32px 0; max-width: 780px; margin: 0 auto;
+      font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em;
+      position: relative; z-index: 1;
+    }
+    .breadcrumb a { color: var(--gold); }
+    .breadcrumb a:hover { color: var(--gold-light); }
+    .breadcrumb span { margin: 0 8px; }
+
+    /* CASE HERO */
+    .case-hero { padding: 40px 0 50px; }
+    .case-eyebrow {
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 18px;
+    }
+    .case-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 400; color: var(--gold-light);
+      line-height: 1.1; margin-bottom: 22px;
+    }
+    .case-subtitle {
+      font-size: 0.95rem; color: var(--text); max-width: 620px; line-height: 1.75;
+      margin-bottom: 36px;
+    }
+
+    /* META ROW */
+    .meta-row {
+      display: flex; gap: 40px; flex-wrap: wrap;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 22px 0; margin-bottom: 48px;
+    }
+    .meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .meta-label { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+    .meta-value { font-size: 0.85rem; color: var(--cream); }
+
+    /* DELIVERABLES */
+    .deliverables { margin-bottom: 48px; }
+    .deliverables ul { list-style: none; padding: 0; }
+    .deliverables ul li {
+      padding: 5px 0 5px 18px; position: relative;
+      font-size: 0.88rem; color: var(--text);
+    }
+    .deliverables ul li::before {
+      content: '✦'; position: absolute; left: 0;
+      color: var(--gold); font-size: 0.6rem; top: 8px;
+    }
+
+    /* SECTION HEADINGS */
+    .section-head {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem; font-weight: 400;
+      color: var(--cream); margin-bottom: 16px; margin-top: 52px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .section-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; color: var(--gold-light);
+      margin-top: 32px; margin-bottom: 10px;
+    }
+    p { font-size: 0.9rem; color: var(--text); margin-bottom: 16px; line-height: 1.78; }
+
+    /* COLOR SWATCHES */
+    .swatch-row {
+      display: flex; gap: 14px; flex-wrap: wrap; margin: 24px 0;
+    }
+    .swatch {
+      display: flex; flex-direction: column; gap: 10px; align-items: center;
+    }
+    .swatch-color {
+      width: 80px; height: 80px; border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .swatch-name {
+      font-size: 0.7rem; color: var(--cream); letter-spacing: 0.06em; text-align: center;
+    }
+    .swatch-hex {
+      font-size: 0.65rem; color: var(--muted); font-family: monospace;
+    }
+
+    /* SPEC GRID */
+    .spec-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 24px 0;
+    }
+    .spec-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .spec-platform {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+    }
+    .spec-icon { font-size: 1.2rem; }
+    .spec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; color: var(--cream);
+    }
+    .spec-list { list-style: none; padding: 0; }
+    .spec-list li {
+      font-size: 0.78rem; color: var(--text);
+      padding: 4px 0; border-bottom: 1px solid rgba(153,201,76,0.08);
+      display: flex; justify-content: space-between;
+    }
+    .spec-list li:last-child { border-bottom: none; }
+    .spec-list li span { color: var(--muted); font-size: 0.72rem; }
+
+    /* TONE GRID */
+    .tone-grid {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 24px 0;
+    }
+    .tone-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; text-align: center;
+    }
+    .tone-word {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; color: var(--gold-light); margin-bottom: 6px;
+    }
+    .tone-desc { font-size: 0.75rem; color: var(--muted); line-height: 1.5; margin: 0; }
+
+    /* CALLOUT CARD */
+    .callout-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 32px; margin: 36px 0;
+    }
+    .callout-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; color: var(--cream); margin-bottom: 14px;
+    }
+    .callout-label {
+      font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 6px;
+    }
+    .callout-value { font-size: 0.85rem; color: var(--text); margin-bottom: 12px; }
+    .callout-badge {
+      display: inline-block;
+      background: rgba(178, 201, 76, 0.1);
+      border: 1px solid var(--gold); color: var(--gold-light);
+      font-size: 0.7rem; letter-spacing: 0.1em;
+      padding: 6px 14px; border-radius: 3px; text-transform: uppercase;
+      transition: background 0.2s; margin-top: 4px;
+    }
+    .callout-badge:hover { background: rgba(178, 201, 76, 0.2); }
+
+    /* IMAGE */
+    .image-placeholder {
+      width: 100%; border-radius: var(--radius);
+      background: var(--bg-card); border: 1px dashed var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 0.78rem; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 70px 20px; margin: 32px 0;
+    }
+    .case-image {
+      width: 100%; border-radius: var(--radius);
+      border: 1px solid var(--border); margin: 32px 0; display: block;
+    }
+
+    /* OUTCOMES */
+    .outcomes-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 24px 0;
+    }
+    .outcome-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .outcome-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; color: var(--gold); line-height: 1; margin-bottom: 6px;
+    }
+    .outcome-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+
+    /* BACK LINK */
+    .back-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.8rem; color: var(--gold); letter-spacing: 0.06em;
+      margin-top: 60px; margin-bottom: 10px;
+    }
+    .back-link:hover { color: var(--gold-light); }
+    .back-link::before { content: '←'; }
+
+    /* FOOTER */
+    footer {
+      background: var(--nav-bg);
+      border-top: 1px solid var(--border); padding: 36px 40px; margin-top: 80px;
+    }
+    .footer-inner {
+      max-width: 960px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    }
+    .footer-logo { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.8rem; color: var(--gold-light); }
+    .footer-tagline { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+    .footer-links { display: flex; gap: 32px; list-style: none; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; }
+    .footer-links a:hover { color: var(--gold-light); }
+
+    @media (max-width: 600px) {
+      .meta-row { gap: 22px; }
+      .outcomes-grid, .spec-grid { grid-template-columns: 1fr; }
+      .tone-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html"><img src="/images/logo.png" alt="TLC logo" class="nav-logo" /></a>
+      <ul class="nav-links">
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#notes">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="breadcrumb">
+    <a href="index.html">Home</a><span>›</span>
+    <a href="index.html#work">Work</a><span>›</span>
+    CWWC Style Guide
+  </div>
+
+  <main class="container">
+
+    <section class="case-hero">
+      <p class="case-eyebrow">Document Design</p>
+      <h1 class="case-title">Colorado Wolf and Wildlife Center Style Guide</h1>
+      <p class="case-subtitle">
+        Designed a comprehensive brand and content style guide for the Colorado Wolf and Wildlife Center — a nonprofit dedicated to the rescue, rehabilitation, and conservation of wolves, coyotes, and foxes. The guide establishes visual standards, tone of voice, content guidelines, and platform-specific templates to ensure consistent, mission-aligned communication across all digital channels.
+      </p>
+    </section>
+
+    <!-- Meta -->
+    <div class="meta-row">
+      <div class="meta-item">
+        <span class="meta-label">Role</span>
+        <span class="meta-value">Document Designer &amp; Content Strategist</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Client</span>
+        <span class="meta-value">CWWC</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Tools</span>
+        <span class="meta-value">Canva</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Deliverable</span>
+        <span class="meta-value">10-Page Style Guide</span>
+      </div>
+    </div>
+
+    <!-- Objectives -->
+    <div class="deliverables">
+      <p class="case-eyebrow" style="margin-bottom:14px;">Project Objectives</p>
+      <ul>
+        <li>Establish a consistent brand identity across all CWWC digital platforms</li>
+        <li>Define tone, voice, and audience guidelines for content creators and volunteers</li>
+        <li>Document visual standards including color palette, typography, and logo usage</li>
+        <li>Create platform-specific templates for Instagram and Facebook</li>
+        <li>Provide actionable writing and photo guidelines to support mission-driven content</li>
+      </ul>
+    </div>
+
+    <!-- Background -->
+    <h2 class="section-head">About the Organization</h2>
+    <p>The Colorado Wolf and Wildlife Center is a nonprofit organization focused on the rescue, rehabilitation, and conservation of wolves, coyotes, and foxes. Its mission extends beyond providing sanctuary — the center is deeply committed to raising public awareness about the vital role these species play in maintaining healthy ecosystems.</p>
+    <p>Through educational outreach, hands-on experiences, and guided tours, the center provides an opportunity for the public to engage with these animals and learn about their natural behaviors, habitats, and conservation needs. All content produced for the center must consistently reflect these values.</p>
+
+    <!-- Cover image -->
+        <img src="/images/Cover CWWC.png" alt="CWWC Cover" class="case-image" style="width: 80%;"/>
+
+
+    <!-- Brand Identity -->
+    <h2 class="section-head">Brand Identity</h2>
+    <p>The CWWC's identity is grounded in a deep reverence for wolves, coyotes, and foxes — emphasizing their role as keystone species in maintaining ecological balance. The brand should inspire awe, protection, and respect, reinforcing the mission of rescue and rehabilitation across every touchpoint.</p>
+
+    <h3 class="section-sub">Tone &amp; Voice</h3>
+    <p>Content must be educational, respectful, and inspiring — maintaining clarity and professionalism while remaining accessible and engaging. The voice should be confident without being forceful, and urgency around conservation issues should motivate positive action rather than cause fear.</p>
+
+    <div class="tone-grid">
+      <div class="tone-card">
+        <p class="tone-word">Educational</p>
+        <p class="tone-desc">Inform without jargon. Make complex conservation topics accessible to all audiences.</p>
+      </div>
+      <div class="tone-card">
+        <p class="tone-word">Inspiring</p>
+        <p class="tone-desc">Move people to act — through donations, tours, or simply sharing the mission.</p>
+      </div>
+      <div class="tone-card">
+        <p class="tone-word">Trustworthy</p>
+        <p class="tone-desc">Knowledgeable and consistent. Audiences should feel confident in the information provided.</p>
+      </div>
+      <div class="tone-card">
+        <p class="tone-word">Empathetic</p>
+        <p class="tone-desc">Connect emotionally with wildlife lovers and conservation advocates.</p>
+      </div>
+      <div class="tone-card">
+        <p class="tone-word">Urgent</p>
+        <p class="tone-desc">Convey the importance of conservation issues without causing fear or discouragement.</p>
+      </div>
+      <div class="tone-card">
+        <p class="tone-word">Community-Driven</p>
+        <p class="tone-desc">Invite supporters to be active participants, not just observers, in the mission.</p>
+      </div>
+    </div>
+
+    <h3 class="section-sub">Audience</h3>
+    <p>Primary audiences include eco-tourists, animal lovers, potential donors, and educators — with a target age range of 18–65. These individuals are passionate about wildlife conservation and the environment. Content should connect both emotionally and intellectually, appealing to their values and desire to make a positive impact.</p>
+
+    <!-- Visual Standards -->
+    <h2 class="section-head">Visual Standards</h2>
+
+    <h3 class="section-sub">Color Palette</h3>
+    <p>The CWWC color palette focuses on nature-inspired, visually cohesive tones. This palette must be applied consistently across all materials to reinforce brand identity.</p>
+
+    <div class="swatch-row">
+      <div class="swatch">
+        <div class="swatch-color" style="background: #1E191A;"></div>
+        <p class="swatch-name">Licorice</p>
+        <p class="swatch-hex">#1E191A</p>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: #FEFEFE; border: 1px solid rgba(255,255,255,0.2);"></div>
+        <p class="swatch-name">White</p>
+        <p class="swatch-hex">#FEFEFE</p>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: #7D16D8;"></div>
+        <p class="swatch-name">French Violet</p>
+        <p class="swatch-hex">#7D16D8</p>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: #05955A;"></div>
+        <p class="swatch-name">Shamrock Green</p>
+        <p class="swatch-hex">#05955A</p>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: #1F3D6B;"></div>
+        <p class="swatch-name">Navy (Brand)</p>
+        <p class="swatch-hex">#1F3D6B</p>
+      </div>
+    </div>
+
+    <h3 class="section-sub">Typography</h3>
+    <p>The CWWC uses the <strong style="color:var(--cream); font-weight:400;">Oswald Medium</strong> font family for headers, with sans-serif as a fallback. General body typography uses Signika or Tahoma. The logo features a unique hand-drawn font that must always be used in its original form — never altered or substituted.</p>
+
+    <h3 class="section-sub">Logo Usage</h3>
+    <p>The CWWC logo must always be displayed prominently and never distorted or altered. Maintain clear space around the logo at all times. Use the full-color version wherever possible. On dark backgrounds, use white as a balancer to ensure visibility and legibility.</p>
+
+    <!-- Platform Specs -->
+    <h2 class="section-head">Platform Templates &amp; Specs</h2>
+    <p>The guide includes platform-specific templates and technical specifications for both Instagram and Facebook to ensure visual consistency across all social media content.</p>
+
+    <div class="spec-grid">
+      <div class="spec-card">
+        <div class="spec-platform">
+          <span class="spec-icon">📸</span>
+          <h3 class="spec-title">Instagram</h3>
+        </div>
+        <p style="font-size:0.78rem; color:var(--muted); margin-bottom:14px;">Role: Visual storytelling. Cadence: 2–3x/week.</p>
+        <ul class="spec-list">
+          <li>Profile Picture <span>100 × 100 px</span></li>
+          <li>Square Image <span>1080 × 1080 px</span></li>
+          <li>Landscape Image <span>1080 × 566 px</span></li>
+          <li>Portrait Image <span>1080 × 1350 px</span></li>
+          <li>Stories <span>1080 × 1920 px</span></li>
+        </ul>
+      </div>
+      <div class="spec-card">
+        <div class="spec-platform">
+          <span class="spec-icon">👥</span>
+          <h3 class="spec-title">Facebook</h3>
+        </div>
+        <p style="font-size:0.78rem; color:var(--muted); margin-bottom:14px;">Role: Community building. Cadence: 2–5x/week.</p>
+        <ul class="spec-list">
+          <li>Profile Picture <span>400 × 400 px</span></li>
+          <li>Cover Photo <span>1125 × 633 px</span></li>
+          <li>Image Post <span>1200 × 633 px</span></li>
+          <li>Event Images <span>1920 × 1005 px</span></li>
+          <li>Ad (Single) <span>1200 × 628 px</span></li>
+        </ul>
+      </div>
+    </div>
+
+        <img src="/images/CWWC_Instagram.png" alt="CWWC Instagram Template" class="case-image" style="width: 60%;"/>
+        <img src="/images/CWWC_FB.png" alt="CWWC FB Template" class="case-image" style="width: 60%;"/>
+
+    <!-- Deliverable -->
+    <div class="callout-card">
+      <p class="callout-label">Final Deliverable</p>
+      <h3 class="callout-card-title">Colorado Wolf and Wildlife Center — Brand Style Guide</h3>
+      <div style="margin-top:16px; display:flex; gap:32px; flex-wrap:wrap;">
+        <div>
+          <p class="callout-label">Format</p>
+          <p class="callout-value">10-Page PDF Style Guide</p>
+        </div>
+        <div>
+          <p class="callout-label">Sections</p>
+          <p class="callout-value">Brand Identity, Content Guidelines, Visual Standards, Templates</p>
+        </div>
+        <div>
+          <p class="callout-label">Platforms Covered</p>
+          <p class="callout-value">Instagram &amp; Facebook</p>
+        </div>
+      </div>
+      <a href="/documents/Style_Guide_CWWC.pdf" class="callout-badge" target="_blank">View Style Guide PDF →</a>
+    </div>
+
+    <!-- Outcomes -->
+    <h2 class="section-head">Outcomes</h2>
+    <p>The completed style guide gives CWWC staff and volunteers a clear, comprehensive reference for producing consistent, mission-aligned content across all digital platforms — reducing guesswork and ensuring the brand remains recognizable and trustworthy regardless of who creates the content.</p>
+
+    <div class="outcomes-grid">
+      <div class="outcome-card">
+        <div class="outcome-num">10</div>
+        <div class="outcome-desc">Pages covering brand identity, tone, visual standards, content guidelines, and social media templates</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">2</div>
+        <div class="outcome-desc">Platform-specific template systems designed for Instagram and Facebook</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">✦</div>
+        <div class="outcome-desc">Unified brand voice established across educational, advocacy, and eco-tourism content</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">↑</div>
+        <div class="outcome-desc">Provided a scalable content system any staff member or volunteer can follow independently</div>
+      </div>
+    </div>
+
+    <a href="index.html#work" class="back-link">Back to Work</a>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <p class="footer-logo">✦ Tatiana</p>
+        <p class="footer-tagline">Made with care, curiosity &amp; a cup of something warm.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/tatiana-choate/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="/documents/choate_resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        <li><a href="mailto:tatianachoate@gmail.com">Email Me</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>

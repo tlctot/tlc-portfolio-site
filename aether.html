@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <link rel="icon" type="image/png" href="/images/leaf.png">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TLC ✦ Aether — Hackathon Figbuild</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Playfair+Display:ital,wght@1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #14180e;
+      --bg-card:   #1f2617;
+      --nav-bg:    #1a2210;
+      --gold:      #b2c94c;
+      --gold-light:#a4e27a;
+      --cream:     #f5f0e8;
+      --text:      #d4cebc;
+      --muted:     #8a8a72;
+      --border:    rgba(153, 201, 76, 0.2);
+      --radius:    10px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      background-image: url(/images/background.png);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+      cursor: url("/images/cursor.png") 16 16, auto;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 28, 11, 0.742);
+      pointer-events: none;
+      z-index: 0;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    nav, header, section, footer, main { position: relative; z-index: 1; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 40px; max-width: 1000px; margin: 0 auto;
+    }
+    .nav-logo { display: block; height: 44px; width: auto; }
+    .nav-links {
+      display: flex; gap: 36px; list-style: none;
+      font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text);
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    /* CONTAINER */
+    .container { max-width: 780px; margin: 0 auto; padding: 0 32px; }
+
+    /* BREADCRUMB */
+    .breadcrumb {
+      padding: 28px 32px 0; max-width: 780px; margin: 0 auto;
+      font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em;
+      position: relative; z-index: 1;
+    }
+    .breadcrumb a { color: var(--gold); }
+    .breadcrumb a:hover { color: var(--gold-light); }
+    .breadcrumb span { margin: 0 8px; }
+
+    /* CASE HERO */
+    .case-hero { padding: 40px 0 50px; }
+    .case-eyebrow {
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 18px;
+    }
+    .case-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 400; color: var(--gold-light);
+      line-height: 1.1; margin-bottom: 22px;
+    }
+    .case-subtitle {
+      font-size: 0.95rem; color: var(--text); max-width: 620px; line-height: 1.75;
+      margin-bottom: 36px;
+    }
+
+    /* BADGE */
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(178, 201, 76, 0.1);
+      border: 1px solid var(--gold); border-radius: 4px;
+      padding: 8px 16px;
+      font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold-light); margin-bottom: 10px; margin-right: 8px;
+    }
+
+    /* META ROW */
+    .meta-row {
+      display: flex; gap: 40px; flex-wrap: wrap;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 22px 0; margin-bottom: 48px;
+    }
+    .meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .meta-label { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+    .meta-value { font-size: 0.85rem; color: var(--cream); }
+
+    /* DELIVERABLES */
+    .deliverables { margin-bottom: 48px; }
+    .deliverables ul { list-style: none; padding: 0; }
+    .deliverables ul li {
+      padding: 5px 0 5px 18px; position: relative;
+      font-size: 0.88rem; color: var(--text);
+    }
+    .deliverables ul li::before {
+      content: '✦'; position: absolute; left: 0;
+      color: var(--gold); font-size: 0.6rem; top: 8px;
+    }
+
+    /* SECTION HEADINGS */
+    .section-head {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem; font-weight: 400;
+      color: var(--cream); margin-bottom: 16px; margin-top: 52px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .section-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; color: var(--gold-light);
+      margin-top: 32px; margin-bottom: 10px;
+    }
+    p { font-size: 0.9rem; color: var(--text); margin-bottom: 16px; line-height: 1.78; }
+
+    /* IMAGE PLACEHOLDER */
+    .image-placeholder {
+      width: 100%; border-radius: var(--radius);
+      background: var(--bg-card); border: 1px dashed var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 0.78rem; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 80px 20px; margin: 32px 0;
+    }
+
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);  
+      gap: 2px;
+      margin: 20px 0;
+    }
+    .image-grid img {
+      width: 100%;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    /* CALLOUT CARD */
+    .callout-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 32px; margin: 36px 0;
+    }
+    .callout-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; color: var(--cream); margin-bottom: 14px;
+    }
+    .callout-label {
+      font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 6px;
+    }
+    .callout-value { font-size: 0.85rem; color: var(--text); margin-bottom: 12px; }
+    .callout-badge {
+      display: inline-block;
+      background: rgba(178, 201, 76, 0.1);
+      border: 1px solid var(--gold); color: var(--gold-light);
+      font-size: 0.7rem; letter-spacing: 0.1em;
+      padding: 6px 14px; border-radius: 3px; text-transform: uppercase;
+      transition: background 0.2s; margin-right: 8px; margin-top: 4px;
+    }
+    .callout-badge:hover { background: rgba(178, 201, 76, 0.2); }
+
+    /* TWO-COL FEATURE GRID */
+    .feature-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 24px 0;
+    }
+    .feature-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .feature-icon {
+      font-size: 1.5rem; margin-bottom: 10px;
+    }
+    .feature-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; color: var(--cream); margin-bottom: 8px;
+    }
+    .feature-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; margin: 0; }
+
+    /* OUTCOMES */
+    .outcomes-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 24px 0;
+    }
+    .outcome-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .outcome-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; color: var(--gold); line-height: 1; margin-bottom: 6px;
+    }
+    .outcome-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+
+    /* BACK LINK */
+    .back-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.8rem; color: var(--gold); letter-spacing: 0.06em;
+      margin-top: 60px; margin-bottom: 10px;
+    }
+    .back-link:hover { color: var(--gold-light); }
+    .back-link::before { content: '←'; }
+
+    /* FOOTER */
+    footer {
+      background: var(--nav-bg);
+      border-top: 1px solid var(--border); padding: 36px 40px; margin-top: 80px;
+    }
+    .footer-inner {
+      max-width: 960px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    }
+    .footer-logo { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.8rem; color: var(--gold-light); }
+    .footer-tagline { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+    .footer-links { display: flex; gap: 32px; list-style: none; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; }
+    .footer-links a:hover { color: var(--gold-light); }
+
+    @media (max-width: 600px) {
+      .meta-row { gap: 22px; }
+      .outcomes-grid, .feature-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html"><img src="/images/logo.png" alt="TLC logo" class="nav-logo" /></a>
+      <ul class="nav-links">
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#notes">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="breadcrumb">
+    <a href="index.html">Home</a><span>›</span>
+    <a href="index.html#work">Work</a><span>›</span>
+    Aether — Hackathon Figbuild
+  </div>
+
+  <main class="container">
+
+    <section class="case-hero">
+      <p class="case-eyebrow">UX Design Sprint</p>
+      <h1 class="case-title">Aether</h1>
+      <div>
+        <span class="badge">🏅 FigBuild 2026</span>
+      </div>
+      <p class="case-subtitle">
+        A speculative medical UX system designed to restore proprioception and kinesthesia in stroke survivors and combat-injured veterans — built in 3 days at FigBuild 2026. Aether bridges the gap between human intention and physical movement through a synthetic nervous system of wearable hardware and a real-time digital interface.
+      </p>
+    </section>
+
+    <!-- Meta -->
+    <div class="meta-row">
+      <div class="meta-item">
+        <span class="meta-label">Role</span>
+        <span class="meta-value">Co-Lead UX Designer</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Duration</span>
+        <span class="meta-value">3 Days</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Tools</span>
+        <span class="meta-value">Figma & Midjourney</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Client</span>
+        <span class="meta-value">FigBuild 2026</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Team</span>
+        <span class="meta-value">Tatiana Choate &amp; Julie McMullen</span>
+      </div>
+    </div>
+
+    <!-- Objectives -->
+    <div class="deliverables">
+      <p class="case-eyebrow" style="margin-bottom:14px;">Project Objectives</p>
+      <ul>
+        <li>Design a speculative UX system for a complex accessibility need in under 3 days</li>
+        <li>Translate neuroscience concepts into an intuitive, trauma-informed interface</li>
+        <li>Produce lo-fi wireframes, hi-fi mockups, and a final interactive Figma prototype</li>
+        <li>Create a compelling narrative presentation to accompany the submission</li>
+      </ul>
+    </div>
+
+    <!-- Inspiration -->
+    <h2 class="section-head">Inspiration</h2>
+    <p>Aether was born from the lived experiences of people we love. Watching a parent navigate the silent, disorienting aftermath of a stroke — and time spent as a USAF Veteran witnessing the resilience of combat-injured friends — made one thing clear: recovery isn't just physical. It's a battle to regain a sense of self in a body that no longer "talks back."</p>
+    <p>We built Aether to be the translator they deserve. Our personas grounded every design decision in real human need.</p>
+
+    <!-- What it does -->
+    <h2 class="section-head">What Aether Does</h2>
+    <p>Aether is a synthetic nervous system that bridges the gap between human intention and physical movement. It restores <strong style="color: var(--cream); font-weight: 400;">proprioception</strong> (your body's sense of where it is in space) and <strong style="color: var(--cream); font-weight: 400;">kinesthesia</strong> (the sense of movement) — two things that can be lost after a stroke or traumatic injury.</p>
+
+    <p>The system combines two hardware components with a real-time digital interface:</p>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">👂</div>
+        <h3 class="feature-title">Vestibular Ear Cuff</h3>
+        <p class="feature-desc">Wearable hardware that provides gentle auditory anchors to help users rebuild their spatial awareness and internal sense of balance.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌡️</div>
+        <h3 class="feature-title">Thermal Haptic Patches</h3>
+        <p class="feature-desc">Body-worn patches that use thermal boundaries to give users real-time physical feedback — translating spatial data into a language the brain can intuitively understand.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌙</div>
+        <h3 class="feature-title">Lumen Mode</h3>
+        <p class="feature-desc">The active therapy mode — designed for daytime use, supporting intentional movement sessions and guided rehabilitation.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🖤</div>
+        <h3 class="feature-title">Obsidian Mode</h3>
+        <p class="feature-desc">A protective high-contrast theme for evening sensory grounding — reducing stimulation while maintaining proprioceptive feedback for users with sensory sensitivities.</p>
+      </div>
+    </div>
+
+    <!-- Process -->
+    <h2 class="section-head">Our Process</h2>
+
+    <h3 class="section-sub">Day 1 — Concept & Wireframes</h3>
+    <p>Julie brought the initial concept spark — a synthetic nervous system for people whose bodies had gone "silent." From there, we worked as equals, spending 8+ hours a day collaborating synchronously on Microsoft Teams. We defined our personas, mapped out the system's core functions, and produced lo-fi wireframes to establish the interface's structure and flow.</p>
+
+    <h3 class="section-sub">Day 2 — Hi-Fi Design</h3>
+    <p>We moved into Figma to build the high-fidelity interface. The Neural Hub — the app's central dashboard — became the heart of the design, providing users with an immediate visual "receipt" of their movement and closing the feedback loop between mind and muscle. Hardware renders of the Ear Cuff and Haptic Patches were integrated alongside the UI to present a holistic, cohesive system.</p>
+
+    <div class="image-grid">
+      <img src="/images/aether-1.avif" alt="Aether screenshot 1" />
+      <img src="/images/aether-2.avif" alt="Aether screenshot 2" />
+      <img src="/images/aether-3.avif" alt="Aether screenshot 3" />
+      <img src="/images/aether-4.avif" alt="Aether screenshot 4" />
+      <img src="/images/aether-5.avif" alt="Aether screenshot 5" />
+      <img src="/images/aether-6.avif" alt="Aether screenshot 6" />
+      <img src="/images/aether-7.avif" alt="Aether screenshot 7" />
+      <img src="/images/aether-8.avif" alt="Aether screenshot 8" />
+      <img src="/images/aether-9.avif" alt="Aether screenshot 9" />
+      <img src="/images/aether-10.avif" alt="Aether screenshot 10" />
+    </div>
+
+    <h3 class="section-sub">Day 3 — Prototype & Submission</h3>
+    <p>The final day was spent refining the interactive prototype, crafting the Devpost write-up, designing our presentation, and recording the app. </p>
+        <a href="https://devpost.com/software/aether-15rajf" class="callout-badge" target="_blank" rel="noopener">View on Devpost →</a>
+
+    <!-- Key Challenge -->
+    <h2 class="section-head">Key Challenge</h2>
+    <p>The biggest design hurdle was translating complex neurobiology into an interface that felt intuitive and safe — especially for TBI survivors. Standard "alarms" and "trackers" can trigger hyper-vigilance or fight-or-flight responses. We had to design around that.</p>
+    <p>The breakthrough was what we called <strong style="color: var(--cream); font-weight: 400;">Trauma-Informed Sensory Design</strong>: replacing jarring alerts with subtle haptic pulses and harmonic resonances. Every piece of feedback was designed to feel like a natural extension of the body — not an intrusive machine. That principle shaped every interaction, every animation, every sound cue in the system.</p>
+
+    <!-- Deliverable -->
+    <div class="callout-card">
+      <p class="callout-label">Final Deliverable</p>
+      <h3 class="callout-card-title">Aether</h3>
+      <div style="margin-top:16px; display:flex; gap:32px; flex-wrap:wrap;">
+        <div>
+          <p class="callout-label">Format</p>
+          <p class="callout-value">Figma Prototype</p>
+        </div>
+        <div>
+          <p class="callout-label">Submitted To</p>
+          <p class="callout-value">FigBuild 2026</p>
+        </div>
+      </div>
+      <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <a href="https://www.figma.com/deck/tixi55VltNwJ01wUmTk1xH" class="callout-badge" target="_blank" rel="noopener">View Presentation →</a>
+      </div>
+    </div>
+
+    <!-- Outcomes -->
+    <h2 class="section-head">Outcomes</h2>
+    <p>In 72 hours, we went from a blank canvas to a fully realized speculative medical ecosystem — wireframes, lofis, hifis, an interactive prototype, and a complete submission. </p>
+
+    <div class="outcomes-grid">
+      <div class="outcome-card">
+        <div class="outcome-num">72h</div>
+        <div class="outcome-desc">Full system designed — concept, lo-fi, hi-fi, prototype, and submission in 3 days</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">✦</div>
+        <div class="outcome-desc">Pioneered a Trauma-Informed Sensory Design framework for medical UX</div>
+      </div>
+    </div>
+
+    <a href="index.html#work" class="back-link">Back to Work</a>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <p class="footer-logo">✦ Tatiana</p>
+        <p class="footer-tagline">Made with care, curiosity &amp; a cup of something warm.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/tatiana-choate/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="/documents/choate_resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        <li><a href="mailto:tatianachoate@gmail.com">Email Me</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>

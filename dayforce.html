@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <link rel="icon" type="image/png" href="/images/leaf.png">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TLC ✦ Dayforce Usability Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Playfair+Display:ital,wght@1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #14180e;
+      --bg-card:   #1f2617;
+      --nav-bg:    #1a2210;
+      --gold:      #b2c94c;
+      --gold-light:#a4e27a;
+      --cream:     #f5f0e8;
+      --text:      #d4cebc;
+      --muted:     #8a8a72;
+      --border:    rgba(153, 201, 76, 0.2);
+      --radius:    10px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      background-image: url(/images/background.png);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+      cursor: url("/images/cursor.png") 16 16, auto;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 28, 11, 0.742);
+      pointer-events: none;
+      z-index: 0;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    nav, header, section, footer, main { position: relative; z-index: 1; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 40px; max-width: 1000px; margin: 0 auto;
+    }
+    .nav-logo { display: block; height: 44px; width: auto; }
+    .nav-links {
+      display: flex; gap: 36px; list-style: none;
+      font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text);
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    /* CONTAINER */
+    .container { max-width: 780px; margin: 0 auto; padding: 0 32px; }
+
+    /* BREADCRUMB */
+    .breadcrumb {
+      padding: 28px 32px 0; max-width: 780px; margin: 0 auto;
+      font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em;
+      position: relative; z-index: 1;
+    }
+    .breadcrumb a { color: var(--gold); }
+    .breadcrumb a:hover { color: var(--gold-light); }
+    .breadcrumb span { margin: 0 8px; }
+
+    /* CASE HERO */
+    .case-hero { padding: 40px 0 50px; }
+    .case-eyebrow {
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 18px;
+    }
+    .case-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 400; color: var(--gold-light);
+      line-height: 1.1; margin-bottom: 22px;
+    }
+    .case-subtitle {
+      font-size: 0.95rem; color: var(--text); max-width: 620px; line-height: 1.75;
+      margin-bottom: 36px;
+    }
+
+    /* META ROW */
+    .meta-row {
+      display: flex; gap: 40px; flex-wrap: wrap;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 22px 0; margin-bottom: 48px;
+    }
+    .meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .meta-label { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+    .meta-value { font-size: 0.85rem; color: var(--cream); }
+
+    /* DELIVERABLES */
+    .deliverables { margin-bottom: 48px; }
+    .deliverables ul { list-style: none; padding: 0; }
+    .deliverables ul li {
+      padding: 5px 0 5px 18px; position: relative;
+      font-size: 0.88rem; color: var(--text);
+    }
+    .deliverables ul li::before {
+      content: '✦'; position: absolute; left: 0;
+      color: var(--gold); font-size: 0.6rem; top: 8px;
+    }
+
+    /* SECTION HEADINGS */
+    .section-head {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem; font-weight: 400;
+      color: var(--cream); margin-bottom: 16px; margin-top: 52px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .section-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; color: var(--gold-light);
+      margin-top: 32px; margin-bottom: 10px;
+    }
+    p { font-size: 0.9rem; color: var(--text); margin-bottom: 16px; line-height: 1.78; }
+
+    /* TWO-COL FINDINGS GRID */
+    .findings-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 24px 0;
+    }
+    .finding-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .finding-icon { font-size: 1.3rem; margin-bottom: 8px; }
+    .finding-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; color: var(--cream); margin-bottom: 8px;
+    }
+    .finding-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; margin: 0; }
+
+    /* SURVEY TABLE */
+    .survey-block {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px; margin: 24px 0;
+    }
+    .survey-block h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; color: var(--gold-light);
+      margin-bottom: 18px; letter-spacing: 0.04em;
+    }
+    .survey-q { margin-bottom: 20px; }
+    .survey-q-text {
+      font-size: 0.82rem; color: var(--cream); margin-bottom: 10px; font-weight: 400;
+    }
+    .survey-scale {
+      display: flex; gap: 6px; flex-wrap: wrap;
+    }
+    .scale-item {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      min-width: 48px;
+    }
+    .scale-label {
+      font-size: 0.6rem; color: var(--muted); text-align: center; letter-spacing: 0.06em;
+    }
+    .scale-dot {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; color: var(--muted);
+    }
+    .scale-dot.checked {
+      background: rgba(178, 201, 76, 0.2);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+    .scale-dot.checked::after { content: '✔'; }
+
+    /* PARTICIPANT TABLE */
+    .p-table {
+      width: 100%; border-collapse: collapse; margin: 20px 0;
+      font-size: 0.82rem;
+    }
+    .p-table th {
+      text-align: left; padding: 10px 14px;
+      font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--muted); border-bottom: 1px solid var(--border);
+      font-weight: 400;
+    }
+    .p-table td {
+      padding: 10px 14px; color: var(--text);
+      border-bottom: 1px solid rgba(153, 201, 76, 0.08);
+    }
+    .p-table tr:last-child td { border-bottom: none; }
+
+    /* CALLOUT CARD */
+    .callout-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 32px; margin: 36px 0;
+    }
+    .callout-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; color: var(--cream); margin-bottom: 14px;
+    }
+    .callout-label {
+      font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 6px;
+    }
+    .callout-value { font-size: 0.85rem; color: var(--text); margin-bottom: 12px; }
+    .callout-badge {
+      display: inline-block;
+      background: rgba(178, 201, 76, 0.1);
+      border: 1px solid var(--gold); color: var(--gold-light);
+      font-size: 0.7rem; letter-spacing: 0.1em;
+      padding: 6px 14px; border-radius: 3px; text-transform: uppercase;
+      transition: background 0.2s; margin-top: 4px;
+    }
+    .callout-badge:hover { background: rgba(178, 201, 76, 0.2); }
+
+    /* IMAGE PLACEHOLDER */
+    .image-placeholder {
+      width: 100%; border-radius: var(--radius);
+      background: var(--bg-card); border: 1px dashed var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 0.78rem; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 70px 20px; margin: 32px 0;
+    }
+    .case-image {
+      width: 100%; border-radius: var(--radius);
+      border: 1px solid var(--border); margin: 32px 0; display: block;
+    }
+
+    /* OUTCOMES */
+    .outcomes-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 24px 0;
+    }
+    .outcome-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .outcome-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; color: var(--gold); line-height: 1; margin-bottom: 6px;
+    }
+    .outcome-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+
+    /* BACK LINK */
+    .back-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.8rem; color: var(--gold); letter-spacing: 0.06em;
+      margin-top: 60px; margin-bottom: 10px;
+    }
+    .back-link:hover { color: var(--gold-light); }
+    .back-link::before { content: '←'; }
+
+    /* FOOTER */
+    footer {
+      background: var(--nav-bg);
+      border-top: 1px solid var(--border); padding: 36px 40px; margin-top: 80px;
+    }
+    .footer-inner {
+      max-width: 960px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    }
+    .footer-logo { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.8rem; color: var(--gold-light); }
+    .footer-tagline { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+    .footer-links { display: flex; gap: 32px; list-style: none; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; }
+    .footer-links a:hover { color: var(--gold-light); }
+
+    @media (max-width: 600px) {
+      .meta-row { gap: 22px; }
+      .outcomes-grid, .findings-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html"><img src="/images/logo.png" alt="TLC logo" class="nav-logo" /></a>
+      <ul class="nav-links">
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#notes">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="breadcrumb">
+    <a href="index.html">Home</a><span>›</span>
+    <a href="index.html#work">Work</a><span>›</span>
+    Dayforce Usability Report
+  </div>
+
+  <main class="container">
+
+    <section class="case-hero">
+      <p class="case-eyebrow">UX Research</p>
+      <h1 class="case-title">Dayforce Usability Report</h1>
+      <p class="case-subtitle">
+        Designed and authored a usability report for the Dayforce mobile app, synthesizing findings from moderated task-based testing sessions with three participants. The report identified key friction points in navigation, calendar access, and PTO visibility — and proposed actionable interface improvements backed by user data.
+      </p>
+    </section>
+
+    <!-- Meta -->
+    <div class="meta-row">
+      <div class="meta-item">
+        <span class="meta-label">Role</span>
+        <span class="meta-value">UX Researcher &amp; Report Author</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Course</span>
+        <span class="meta-value">TCID 3100</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Date</span>
+        <span class="meta-value">December 2024</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Tools</span>
+        <span class="meta-value">Google Docs</span>
+      </div>
+    </div>
+
+    <!-- Objectives -->
+    <div class="deliverables">
+      <p class="case-eyebrow" style="margin-bottom:14px;">Test Objectives</p>
+      <ul>
+        <li>Assess the usability of viewing shift schedules within the Dayforce mobile app</li>
+        <li>Evaluate how well employees can locate and understand their paycheck information</li>
+        <li>Assess access to PTO data and timesheet hour totals</li>
+        <li>Gather overall user satisfaction data and propose design improvements</li>
+      </ul>
+    </div>
+
+    <!-- Background -->
+    <h2 class="section-head">Background</h2>
+    <p>Dayforce is a human capital management (HCM) application widely used by organizations for employee data management, payroll, time tracking, and more. While it offers a comprehensive feature set, its interface has received feedback indicating it can be difficult to navigate — particularly for non-technical users or those with limited HCM experience.</p>
+    <p>Dayforce requested a usability test to address these issues, aiming to identify specific usability problems such as confusing navigation, inefficiencies in task completion, and difficulty finding important features — and to propose actionable design changes to make the app more user-friendly.</p>
+
+    <!-- Methodology -->
+    <h2 class="section-head">Methodology</h2>
+    <p>Testing was conducted in the breakroom at Trader Joe's. Three crew members participated, completing pre-test questionnaires, four scenario-based tasks, post-test instruction scales, and a system usability scale. Testing took 15–20 minutes per participant and was largely unmoderated, though participants could ask questions if needed.</p>
+
+    <table class="p-table">
+      <thead>
+        <tr>
+          <th>Participant</th>
+          <th>Name</th>
+          <th>Title</th>
+          <th>Experience</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>A</td>
+          <td>Felipe A.</td>
+          <td>Crew Member</td>
+          <td>2 months</td>
+        </tr>
+        <tr>
+          <td>B</td>
+          <td>Dave D.</td>
+          <td>Crew Member</td>
+          <td>3 years</td>
+        </tr>
+        <tr>
+          <td>C</td>
+          <td>John B.</td>
+          <td>Crew Member</td>
+          <td>4 years</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Tasks -->
+    <h2 class="section-head">Tasks</h2>
+
+    <h3 class="section-sub">Task 1 — Time Off Requests</h3>
+    <p>Participants were asked to locate the time-off request tab and submit a mock request. All three found the actual request process straightforward, but unanimously agreed that navigating to the tab in the first place was unintuitive.</p>
+
+    <h3 class="section-sub">Task 2 — Schedule Access</h3>
+    <p>Participants located their upcoming schedules without difficulty. However, all three flagged a core usability issue: the calendar displays all employee shifts rather than filtering to the individual user's shifts — making it harder to quickly identify their own schedule.</p>
+
+    <h3 class="section-sub">Task 3 — Timesheets</h3>
+    <p>Participants A and B found their timesheets without issue. Participant C found the process less streamlined. All three struggled to easily identify their total hours worked from the timesheet view.</p>
+
+    <h3 class="section-sub">Task 4 — PTO Information</h3>
+    <p>This was the most challenging task. Participant A was unable to locate their PTO information at all. Participant B had a neutral experience and eventually completed the task. Participant C found their accrued time off but could not determine whether it would cover a specific future period.</p>
+
+    <!-- Key Findings -->
+    <h2 class="section-head">Key Findings</h2>
+
+    <div class="findings-grid">
+      <div class="finding-card">
+        <div class="finding-icon">📅</div>
+        <h3 class="finding-title">Calendar System</h3>
+        <p class="finding-desc">Displays all employee shifts rather than the individual user's — creating unnecessary noise and confusion when trying to view personal schedules.</p>
+      </div>
+      <div class="finding-card">
+        <div class="finding-icon">🗺️</div>
+        <h3 class="finding-title">Navigation Complexity</h3>
+        <p class="finding-desc">Multiple taps required to complete simple tasks. Key functions like time-off requests and PTO data are buried rather than surfaced on the homepage.</p>
+      </div>
+      <div class="finding-card">
+        <div class="finding-icon">💸</div>
+        <h3 class="finding-title">PTO Visibility</h3>
+        <p class="finding-desc">All three participants struggled to access their PTO balance. One participant could not locate it at all. No clear way to project whether accrued PTO covers a future period.</p>
+      </div>
+      <div class="finding-card">
+        <div class="finding-icon">📋</div>
+        <h3 class="finding-title">Timesheet Clarity</h3>
+        <p class="finding-desc">Users could find their timesheets but struggled to determine total hours worked at a glance — a critical piece of information for hourly employees.</p>
+      </div>
+    </div>
+
+    <!-- Pre-Test Survey -->
+    <h2 class="section-head">Pre-Test Survey Results</h2>
+    <p>Participants completed a questionnaire before testing to establish baseline familiarity and expectations.</p>
+
+    <div class="survey-block">
+      <h4>Appendix A — Pre-Test Questionnaire</h4>
+
+      <div class="survey-q">
+        <p class="survey-q-text">1. How familiar are you with the Dayforce scheduling interface?</p>
+        <div class="survey-scale">
+          <div class="scale-item"><div class="scale-dot checked"></div><div class="scale-label">Very Familiar</div></div>
+          <div class="scale-item"><div class="scale-dot checked"></div><div class="scale-label">Somewhat Familiar</div></div>
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Not Sure</div></div>
+          <div class="scale-item"><div class="scale-dot checked"></div><div class="scale-label">Somewhat Unfamiliar</div></div>
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Not Familiar</div></div>
+        </div>
+      </div>
+
+      <div class="survey-q">
+        <p class="survey-q-text">2. How would you describe its usability?</p>
+        <div class="survey-scale">
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Very Easy</div></div>
+          <div class="scale-item"><div class="scale-dot checked"></div><div class="scale-label">Somewhat Easy ×2</div></div>
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Neutral</div></div>
+          <div class="scale-item"><div class="scale-dot checked"></div><div class="scale-label">Somewhat Difficult</div></div>
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Very Difficult</div></div>
+        </div>
+      </div>
+
+      <div class="survey-q">
+        <p class="survey-q-text">3. How likely are you to interact with an updated interface?</p>
+        <div class="survey-scale">
+          <div class="scale-item"><div class="scale-dot checked"></div><div class="scale-label">Very Likely</div></div>
+          <div class="scale-item"><div class="scale-dot checked"></div><div class="scale-label">Somewhat Likely ×2</div></div>
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Not Sure</div></div>
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Unlikely</div></div>
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Very Unlikely</div></div>
+        </div>
+      </div>
+
+      <div class="survey-q">
+        <p class="survey-q-text">4. Would you use Dayforce more if the interface was updated?</p>
+        <div class="survey-scale">
+          <div class="scale-item"><div class="scale-dot checked"></div><div class="scale-label">Strongly Agree ×2</div></div>
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Agree</div></div>
+          <div class="scale-item"><div class="scale-dot checked"></div><div class="scale-label">Neutral</div></div>
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Disagree</div></div>
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Strongly Disagree</div></div>
+        </div>
+      </div>
+
+      <p style="font-size:0.78rem; color:var(--muted); margin-top:16px; margin-bottom:0;"><strong style="color:var(--text); font-weight:400;">Open responses:</strong> Participants requested document access on mobile, user-friendly updates, and an updated UX design.</p>
+    </div>
+
+    <!-- Post-Test Survey -->
+    <h2 class="section-head">Post-Test Survey Results</h2>
+
+    <div class="survey-block">
+      <h4>Appendix C — Post-Test Instruction Scale</h4>
+
+      <div class="survey-q">
+        <p class="survey-q-text">1. These tasks were easy to complete without instruction.</p>
+        <div class="survey-scale">
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Strongly Disagree</div></div>
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Disagree</div></div>
+          <div class="scale-item"><div class="scale-dot checked"></div><div class="scale-label">Neutral</div></div>
+          <div class="scale-item"><div class="scale-dot checked"></div><div class="scale-label">Agree</div></div>
+          <div class="scale-item"><div class="scale-dot checked"></div><div class="scale-label">Strongly Agree</div></div>
+        </div>
+      </div>
+
+      <div class="survey-q">
+        <p class="survey-q-text">2. I found the tasks unnecessarily complex.</p>
+        <div class="survey-scale">
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Strongly Disagree</div></div>
+          <div class="scale-item"><div class="scale-dot checked"></div><div class="scale-label">Disagree ×2</div></div>
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Neutral</div></div>
+          <div class="scale-item"><div class="scale-dot checked"></div><div class="scale-label">Agree</div></div>
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Strongly Agree</div></div>
+        </div>
+      </div>
+
+      <div class="survey-q">
+        <p class="survey-q-text">3. The tasks took a long time to complete.</p>
+        <div class="survey-scale">
+          <div class="scale-item"><div class="scale-dot checked"></div><div class="scale-label">Strongly Disagree</div></div>
+          <div class="scale-item"><div class="scale-dot checked"></div><div class="scale-label">Disagree</div></div>
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Neutral</div></div>
+          <div class="scale-item"><div class="scale-dot checked"></div><div class="scale-label">Agree</div></div>
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Strongly Agree</div></div>
+        </div>
+      </div>
+
+      <div class="survey-q">
+        <p class="survey-q-text">4. I found it easy to navigate to the correct locations.</p>
+        <div class="survey-scale">
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Strongly Disagree</div></div>
+          <div class="scale-item"><div class="scale-dot checked"></div><div class="scale-label">Disagree</div></div>
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Neutral</div></div>
+          <div class="scale-item"><div class="scale-dot checked"></div><div class="scale-label">Agree ×2</div></div>
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Strongly Agree</div></div>
+        </div>
+      </div>
+
+      <div class="survey-q">
+        <p class="survey-q-text">5. I struggled to find the correct locations.</p>
+        <div class="survey-scale">
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Strongly Disagree</div></div>
+          <div class="scale-item"><div class="scale-dot checked"></div><div class="scale-label">Disagree ×2</div></div>
+          <div class="scale-item"><div class="scale-dot checked"></div><div class="scale-label">Neutral</div></div>
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Agree</div></div>
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Strongly Agree</div></div>
+        </div>
+      </div>
+
+      <div class="survey-q">
+        <p class="survey-q-text">6. The Dayforce app is intuitive for me to use.</p>
+        <div class="survey-scale">
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Strongly Disagree</div></div>
+          <div class="scale-item"><div class="scale-dot checked"></div><div class="scale-label">Disagree</div></div>
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Neutral</div></div>
+          <div class="scale-item"><div class="scale-dot checked"></div><div class="scale-label">Agree ×2</div></div>
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Strongly Agree</div></div>
+        </div>
+      </div>
+
+      <div class="survey-q" style="margin-bottom:0;">
+        <p class="survey-q-text">7. I felt confident using Dayforce to complete my tasks.</p>
+        <div class="survey-scale">
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Strongly Disagree</div></div>
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Disagree</div></div>
+          <div class="scale-item"><div class="scale-dot checked"></div><div class="scale-label">Neutral</div></div>
+          <div class="scale-item"><div class="scale-dot checked"></div><div class="scale-label">Agree ×2</div></div>
+          <div class="scale-item"><div class="scale-dot"></div><div class="scale-label">Strongly Agree</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recommendations -->
+    <h2 class="section-head">Recommendations</h2>
+    <p>Based on participant feedback and task performance, four key improvements were proposed:</p>
+
+    <div class="findings-grid">
+      <div class="finding-card">
+        <h3 class="finding-title">Fix Navigation</h3>
+        <p class="finding-desc">Create homepage tabs for key user functions — time-off requests, schedules, and timesheets — so they're accessible in one tap rather than buried in menus.</p>
+      </div>
+      <div class="finding-card">
+        <h3 class="finding-title">Update Calendar System</h3>
+        <p class="finding-desc">Filter the calendar view to show only the individual user's shifts by default. Add a quick weekly breakdown for at-a-glance scheduling.</p>
+      </div>
+      <div class="finding-card">
+        <h3 class="finding-title">Remove Redundant Features</h3>
+        <p class="finding-desc">Messages and Time-Away buttons appear repeatedly throughout the app, creating unnecessary confusion. Consolidate these into single, clearly labeled locations.</p>
+      </div>
+      <div class="finding-card">
+        <h3 class="finding-title">Mobile-First Cohesiveness</h3>
+        <p class="finding-desc">The current app mirrors the web interface rather than being designed for mobile. Rebuild key screens with a mobile-first layout to improve usability for on-the-go employees.</p>
+      </div>
+    </div>
+
+    <!-- Deliverable -->
+    <div class="callout-card">
+      <p class="callout-label">Final Deliverable</p>
+      <h3 class="callout-card-title">Dayforce Mobile App — Usability Report &amp; Interface Mockup</h3>
+      <div style="margin-top:16px; display:flex; gap:32px; flex-wrap:wrap;">
+        <div>
+          <p class="callout-label">Format</p>
+          <p class="callout-value">Formal Usability Report</p>
+        </div>
+        <div>
+          <p class="callout-label">Course</p>
+          <p class="callout-value">TCID 3100 — UCCS</p>
+        </div>
+        <div>
+          <p class="callout-label">Date</p>
+          <p class="callout-value">December 2024</p>
+        </div>
+      </div>
+      <!-- Swap href with a link to your report PDF if you want to share it -->
+      <a href="/documents/dayforce_report.pdf" class="callout-badge" target="_blank">View Full Report →</a>
+    </div>
+
+
+    <h2 class="section-head">Interface Mockup</h2>
+    <p>A redesigned interface mockup was developed to illustrate the proposed improvements, positioning key features directly on the employee homepage and streamlining access to schedules, PTO, and timesheets.</p>
+        <div style="display: flex; gap: 5px; align-items: flex-start; margin: 32px 0;">
+  <div style="flex: 1; text-align: left;">
+    <p style="font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px;">Original Interface</p>
+    <img src="/images/dayforce_interface.png" alt="Dayforce Interface" class="case-image" style="width: 60%; margin: 0;" />
+  </div>
+  <div style="flex: 1; text-align: left;">
+    <p style="font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px;">Interface Mockup</p>
+    <img src="/images/dayforce_mockup.png" alt="Dayforce Mockup" class="case-image" style="width: 60%; margin: 0;" />
+  </div>
+</div>
+
+    <!-- Outcomes -->
+    <h2 class="section-head">Outcomes</h2>
+    <p>The study produced a complete usability report with participant data, findings, and a redesigned interface mockup — delivered as a formal document for TCID 3100 at UCCS.</p>
+
+    <div class="outcomes-grid">
+      <div class="outcome-card">
+        <div class="outcome-num">3</div>
+        <div class="outcome-desc">Participants tested across varying levels of Dayforce experience</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">4</div>
+        <div class="outcome-desc">Scenario-based tasks designed to surface real navigation pain points</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">✦</div>
+        <div class="outcome-desc">Delivered a complete report with data analysis, findings, and actionable design recommendations</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">↑</div>
+        <div class="outcome-desc">Proposed interface mockup directly addressed all four identified usability weaknesses</div>
+      </div>
+    </div>
+
+    <a href="index.html#work" class="back-link">Back to Work</a>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <p class="footer-logo">✦ Tatiana</p>
+        <p class="footer-tagline">Made with care, curiosity &amp; a cup of something warm.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/tatiana-choate/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="/documents/choate_resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        <li><a href="mailto:tatianachoate@gmail.com">Email Me</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <link rel="icon" type="image/png" href="/images/leaf.png">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TLC ✦ UCCS Website Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Playfair+Display:ital,wght@1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #14180e;
+      --bg-card:   #1f2617;
+      --nav-bg:    #1a2210;
+      --gold:      #b2c94c;
+      --gold-light:#a4e27a;
+      --cream:     #f5f0e8;
+      --text:      #d4cebc;
+      --muted:     #8a8a72;
+      --border:    rgba(153, 201, 76, 0.2);
+      --radius:    10px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      background-image: url(/images/background.png);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+      cursor: url("/images/cursor.png") 16 16, auto;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 28, 11, 0.742);
+      pointer-events: none;
+      z-index: 0;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    nav, header, section, footer, main { position: relative; z-index: 1; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 40px; max-width: 1000px; margin: 0 auto;
+    }
+    .nav-logo { display: block; height: 44px; width: auto; }
+    .nav-links {
+      display: flex; gap: 36px; list-style: none;
+      font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text);
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    /* CONTAINER */
+    .container { max-width: 780px; margin: 0 auto; padding: 0 32px; }
+
+    /* BREADCRUMB */
+    .breadcrumb {
+      padding: 28px 32px 0; max-width: 780px; margin: 0 auto;
+      font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em;
+      position: relative; z-index: 1;
+    }
+    .breadcrumb a { color: var(--gold); }
+    .breadcrumb a:hover { color: var(--gold-light); }
+    .breadcrumb span { margin: 0 8px; }
+
+    /* CASE HERO */
+    .case-hero { padding: 40px 0 50px; }
+    .case-eyebrow {
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 18px;
+    }
+    .case-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 400; color: var(--gold-light);
+      line-height: 1.1; margin-bottom: 22px;
+    }
+    .case-subtitle {
+      font-size: 0.95rem; color: var(--text); max-width: 620px; line-height: 1.75;
+      margin-bottom: 36px;
+    }
+
+    /* META ROW */
+    .meta-row {
+      display: flex; gap: 40px; flex-wrap: wrap;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 22px 0; margin-bottom: 48px;
+    }
+    .meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .meta-label { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+    .meta-value { font-size: 0.85rem; color: var(--cream); }
+
+    /* DELIVERABLES */
+    .deliverables { margin-bottom: 48px; }
+    .deliverables ul { list-style: none; padding: 0; }
+    .deliverables ul li {
+      padding: 5px 0 5px 18px; position: relative;
+      font-size: 0.88rem; color: var(--text);
+    }
+    .deliverables ul li::before {
+      content: '✦'; position: absolute; left: 0;
+      color: var(--gold); font-size: 0.6rem; top: 8px;
+    }
+
+    /* SECTION HEADINGS */
+    .section-head {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem; font-weight: 400;
+      color: var(--cream); margin-bottom: 16px; margin-top: 52px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .section-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; color: var(--gold-light);
+      margin-top: 32px; margin-bottom: 10px;
+    }
+    p { font-size: 0.9rem; color: var(--text); margin-bottom: 16px; line-height: 1.78; }
+
+    /* WIN BADGE */
+    .win-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(178, 201, 76, 0.1);
+      border: 1px solid var(--gold);
+      border-radius: 4px;
+      padding: 8px 16px;
+      font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 36px;
+    }
+
+    /* IMAGE PLACEHOLDER */
+    .image-placeholder {
+      width: 100%; border-radius: var(--radius);
+      background: var(--bg-card); border: 1px dashed var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 0.78rem; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 60px 20px; margin: 32px 0;
+    }
+    .image-placeholder.tall { padding: 100px 20px; }
+
+    /* IMAGE (real) */
+    .case-image {
+      width: 100%; border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 32px 0; display: block;
+    }
+
+    /* CALLOUT CARD */
+    .callout-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 32px; margin: 36px 0;
+    }
+    .callout-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; color: var(--cream); margin-bottom: 14px;
+    }
+    .callout-label {
+      font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 6px;
+    }
+    .callout-value { font-size: 0.85rem; color: var(--text); margin-bottom: 12px; }
+    .callout-badge {
+      display: inline-block;
+      background: rgba(178, 201, 76, 0.1);
+      border: 1px solid var(--gold); color: var(--gold-light);
+      font-size: 0.7rem; letter-spacing: 0.1em;
+      padding: 6px 14px; border-radius: 3px; text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .callout-badge:hover { background: rgba(178, 201, 76, 0.2); }
+
+    /* OUTCOMES */
+    .outcomes-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 24px 0;
+    }
+    .outcome-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .outcome-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; color: var(--gold); line-height: 1; margin-bottom: 6px;
+    }
+    .outcome-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+
+    /* BACK LINK */
+    .back-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.8rem; color: var(--gold); letter-spacing: 0.06em;
+      margin-top: 60px; margin-bottom: 10px;
+    }
+    .back-link:hover { color: var(--gold-light); }
+    .back-link::before { content: '←'; }
+
+    /* FOOTER */
+    footer {
+      background: var(--nav-bg);
+      border-top: 1px solid var(--border); padding: 36px 40px; margin-top: 80px;
+    }
+    .footer-inner {
+      max-width: 960px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    }
+    .footer-logo { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.8rem; color: var(--gold-light); }
+    .footer-tagline { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+    .footer-links { display: flex; gap: 32px; list-style: none; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; }
+    .footer-links a:hover { color: var(--gold-light); }
+
+    @media (max-width: 600px) {
+      .meta-row { gap: 22px; }
+      .outcomes-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html"><img src="/images/logo.png" alt="TLC logo" class="nav-logo" /></a>
+      <ul class="nav-links">
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#notes">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="breadcrumb">
+    <a href="index.html">Home</a><span>›</span>
+    <a href="index.html#work">Work</a><span>›</span>
+    UCCS Website Design
+  </div>
+
+  <main class="container">
+
+    <section class="case-hero">
+      <p class="case-eyebrow">User Experience Design</p>
+      <h1 class="case-title">UCCS Program Page Redesign</h1>
+      <div class="win-badge">🏆 &nbsp;Competition Winner </div>
+      <p class="case-subtitle">
+        Led a team of three through a semester-long class competition to redesign UCCS's program page template. From initial sketches through a polished Figma prototype, the design was selected as the winning submission and presented to a university stakeholder — earning recognition as the strongest solution among competing teams.
+      </p>
+    </section>
+
+    <!-- Meta -->
+    <div class="meta-row">
+      <div class="meta-item">
+        <span class="meta-label">Role</span>
+        <span class="meta-value">Lead UX Designer</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Duration</span>
+        <span class="meta-value">4 Months</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Tools</span>
+        <span class="meta-value">Figma</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Client</span>
+        <span class="meta-value">UCCS</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Team</span>
+        <span class="meta-value">3 members</span>
+      </div>
+    </div>
+
+    <!-- Objectives -->
+    <div class="deliverables">
+      <p class="case-eyebrow" style="margin-bottom:14px;">Project Objectives</p>
+      <ul>
+        <li>Redesign the UCCS program page template to improve navigation and visual consistency</li>
+        <li>Create wireframes, lo-fi, and hi-fi prototypes in Figma</li>
+        <li>Present the final design to a university stakeholder</li>
+        <li>Produce a reusable template applicable across all UCCS department pages</li>
+      </ul>
+    </div>
+
+    <!-- Problem -->
+    <h2 class="section-head">Problem</h2>
+    <p>UCCS's existing program pages suffered from poor navigation and an outdated visual design that no longer reflected the university's needs. The pages lacked consistency across departments, making it difficult for prospective students to find information and understand what each program offered. The university's stakeholders wanted something fresh, modern, and scalable — a template that could be applied across all program pages without requiring individual redesigns each time.</p>
+
+    <!-- Process -->
+    <h2 class="section-head">My Process</h2>
+
+      <h3 class="section-sub">Sketching</h3>
+    <p>The project began with each team member independently sketching drafts of what the site should look like. My sketch was selected by the group as the strongest foundation — establishing the overall layout, information hierarchy, and navigation structure that would carry through to the final design.</p>
+
+    <img src="/images/choate_sketch_uccs1.png" alt="UCCS wireframe sketch 1" class="case-image" style="width: 60%;"/>
+    <img src="/images/choate_sketch_uccs2.png" alt="UCCS wireframe sketch 2" class="case-image" style="width: 60%;"/>
+
+    <h3 class="section-sub">Lo-Fi Prototype</h3>
+    <p>From the sketch and wireframe, each team member developed their own lo-fi prototype. My lo-fi was chosen as the direction to move forward with. This stage focused on refining the layout, clarifying the content structure, and establishing a clear visual flow before adding any design polish.</p>
+
+        <a href="/images/UCCS Lofi.png" target="_blank" class="callout-badge">View Lo-Fi PDF →</a>
+
+    <h3 class="section-sub">Hi-Fi Prototype in Figma</h3>
+    <p>The hi-fi was built entirely in Figma. I took the lead on translating the lo-fi into a fully designed, interactive prototype — applying typography, color, spacing, and component structure to create a polished, presentation-ready design. A real department page was used as a content placeholder to demonstrate how the template would function in practice.</p>
+
+    <a href="/documents/UCCS Hifi.pdf" target="_blank" class="callout-badge">View Hi-Fi PDF →</a>
+
+    <h3 class="section-sub">Presentation</h3>
+    <p>I designed the presentation deck, wrote the script, and led the delivery to the university stakeholder. The presentation walked through our research, design decisions, and the rationale behind the template structure — making the case for why this approach would serve UCCS's needs across departments.</p>
+
+        <a href="/documents/UCCS Project Presentation.pdf" class="callout-badge" target="_blank" rel="noopener">View Presentation →</a>
+
+    <!-- Key Decisions -->
+    <h2 class="section-head">Key Decisions</h2>
+
+    <h3 class="section-sub">Designing for Scalability</h3>
+    <p>Rather than designing a one-off page, the core decision was to treat this as a reusable template from the start. Every layout choice was made with the question: could this work for any program page on the UCCS website? That constraint pushed the design toward clearer information architecture and more flexible components.</p>
+
+    <h3 class="section-sub">Prioritizing Navigation</h3>
+    <p>The original pages buried key information and made it hard for users to orient themselves. The redesign brought navigation to the forefront — making it immediately clear where users were, where they could go, and how to take action. Simplifying the page structure was the single biggest usability improvement.</p>
+
+    <!-- Deliverable -->
+    <div class="callout-card">
+      <p class="callout-label">Final Deliverable</p>
+      <h3 class="callout-card-title">UCCS Program Page Template</h3>
+      <div style="margin-top:16px; display:flex; gap:32px; flex-wrap:wrap;">
+        <div>
+          <p class="callout-label">Format</p>
+          <p class="callout-value">Hi-Fi Figma Prototype</p>
+        </div>
+        <div>
+          <p class="callout-label">Presented To</p>
+          <p class="callout-value">UCCS Stakeholder</p>
+        </div>
+        <div>
+          <p class="callout-label">Status</p>
+          <p class="callout-value">Pending Implementation</p>
+        </div>
+      </div>
+      <!-- Swap the href below with your actual Figma prototype link -->
+      <a href="/images/UCCS Hifi Video.mkv" class="callout-badge" target="_blank">View Figma Prototype →</a>
+    </div>
+
+    <!-- Outcomes -->
+    <h2 class="section-head">Outcomes</h2>
+    <p>The design was selected as the winner out of other competing teams and presented to a UCCS stakeholder, who confirmed interest in implementing the template. The project earned a final grade of 110% — the extra credit awarded for the competition win.</p>
+
+    <div class="outcomes-grid">
+      <div class="outcome-card">
+        <div class="outcome-num">🏆</div>
+        <div class="outcome-desc">Won the class competition</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">110%</div>
+        <div class="outcome-desc">Final grade — extra credit awarded for the competition win</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">✦</div>
+        <div class="outcome-desc">Stakeholder confirmed intent to implement the template across UCCS program pages</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">↑</div>
+        <div class="outcome-desc">Improved navigation clarity and visual consistency across the redesigned template</div>
+      </div>
+    </div>
+
+    <a href="index.html#work" class="back-link">Back to Work</a>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <p class="footer-logo">✦ Tatiana</p>
+        <p class="footer-tagline">Made with care, curiosity &amp; a cup of something warm.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/tatiana-choate/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="/documents/choate_resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        <li><a href="mailto:tatianachoate@gmail.com">Email Me</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>

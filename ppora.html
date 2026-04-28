@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <link rel="icon" type="image/png" href="/images/leaf.png">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TLC ✦ PPORA Research Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Playfair+Display:ital,wght@1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #14180e;
+      --bg-card:   #1f2617;
+      --nav-bg:    #1a2210;
+      --gold:      #b2c94c;
+      --gold-light:#a4e27a;
+      --cream:     #f5f0e8;
+      --text:      #d4cebc;
+      --muted:     #8a8a72;
+      --border:    rgba(153, 201, 76, 0.2);
+      --radius:    10px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      background-image: url(/images/background.png);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+      cursor: url("/images/cursor.png") 16 16, auto;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 28, 11, 0.742);
+      pointer-events: none;
+      z-index: 0;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    nav, header, section, footer, main { position: relative; z-index: 1; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 40px; max-width: 1000px; margin: 0 auto;
+    }
+    .nav-logo { display: block; height: 44px; width: auto; }
+    .nav-links {
+      display: flex; gap: 36px; list-style: none;
+      font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text);
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    /* CONTAINER */
+    .container { max-width: 780px; margin: 0 auto; padding: 0 32px; }
+
+    /* BREADCRUMB */
+    .breadcrumb {
+      padding: 28px 32px 0; max-width: 780px; margin: 0 auto;
+      font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em;
+      position: relative; z-index: 1;
+    }
+    .breadcrumb a { color: var(--gold); }
+    .breadcrumb a:hover { color: var(--gold-light); }
+    .breadcrumb span { margin: 0 8px; }
+
+    /* CASE HERO */
+    .case-hero { padding: 40px 0 50px; }
+    .case-eyebrow {
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 18px;
+    }
+    .case-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 400; color: var(--gold-light);
+      line-height: 1.1; margin-bottom: 22px;
+    }
+    .case-subtitle {
+      font-size: 0.95rem; color: var(--text); max-width: 620px; line-height: 1.75;
+      margin-bottom: 36px;
+    }
+
+    /* META ROW */
+    .meta-row {
+      display: flex; gap: 40px; flex-wrap: wrap;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 22px 0; margin-bottom: 48px;
+    }
+    .meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .meta-label { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+    .meta-value { font-size: 0.85rem; color: var(--cream); }
+
+    /* DELIVERABLES */
+    .deliverables { margin-bottom: 48px; }
+    .deliverables ul { list-style: none; padding: 0; }
+    .deliverables ul li {
+      padding: 5px 0 5px 18px; position: relative;
+      font-size: 0.88rem; color: var(--text);
+    }
+    .deliverables ul li::before {
+      content: '✦'; position: absolute; left: 0;
+      color: var(--gold); font-size: 0.6rem; top: 8px;
+    }
+
+    /* SECTION HEADINGS */
+    .section-head {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem; font-weight: 400;
+      color: var(--cream); margin-bottom: 16px; margin-top: 52px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .section-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; color: var(--gold-light);
+      margin-top: 32px; margin-bottom: 10px;
+    }
+    p { font-size: 0.9rem; color: var(--text); margin-bottom: 16px; line-height: 1.78; }
+
+    /* PARTICIPANT CARDS */
+    .participant-grid {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 24px 0;
+    }
+    .participant-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .p-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; color: var(--cream); margin-bottom: 4px;
+    }
+    .p-role {
+      font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    .p-detail { font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; line-height: 1.5; }
+    .p-time {
+      display: inline-block; margin-top: 10px;
+      font-size: 0.7rem; letter-spacing: 0.1em;
+      color: var(--gold-light); border: 1px solid var(--border);
+      border-radius: 3px; padding: 3px 10px;
+    }
+
+    /* QUOTE BLOCK */
+    .quote-block {
+      border-left: 2px solid var(--gold);
+      padding: 14px 22px;
+      background: rgba(178, 201, 76, 0.05);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin: 20px 0;
+    }
+    .quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-style: italic;
+      color: var(--gold-light); line-height: 1.55; margin: 0 0 6px;
+    }
+    .quote-attr {
+      font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    /* FINDINGS GRID */
+    .findings-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 24px 0;
+    }
+    .finding-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .finding-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; color: var(--cream); margin-bottom: 8px;
+    }
+    .finding-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; margin: 0; }
+
+    /* SCORE ROW */
+    .score-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    .score-table th {
+      text-align: left; padding: 8px 14px;
+      font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--muted); border-bottom: 1px solid var(--border); font-weight: 400;
+    }
+    .score-table td {
+      padding: 9px 14px; color: var(--text); font-size: 0.82rem;
+      border-bottom: 1px solid rgba(153, 201, 76, 0.08);
+    }
+    .score-table tr:last-child td { border-bottom: none; }
+    .score-bar-wrap {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .score-bar {
+      height: 6px; border-radius: 3px;
+      background: rgba(178, 201, 76, 0.25);
+      flex: 1; max-width: 120px;
+    }
+    .score-fill {
+      height: 100%; border-radius: 3px;
+      background: var(--gold);
+    }
+    .score-num { font-size: 0.78rem; color: var(--gold-light); min-width: 20px; }
+
+    /* CALLOUT CARD */
+    .callout-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 32px; margin: 36px 0;
+    }
+    .callout-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; color: var(--cream); margin-bottom: 14px;
+    }
+    .callout-label {
+      font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 6px;
+    }
+    .callout-value { font-size: 0.85rem; color: var(--text); margin-bottom: 12px; }
+    .callout-badge {
+      display: inline-block;
+      background: rgba(178, 201, 76, 0.1);
+      border: 1px solid var(--gold); color: var(--gold-light);
+      font-size: 0.7rem; letter-spacing: 0.1em;
+      padding: 6px 14px; border-radius: 3px; text-transform: uppercase;
+      transition: background 0.2s; margin-top: 4px;
+    }
+    .callout-badge:hover { background: rgba(178, 201, 76, 0.2); }
+
+    /* IMAGE */
+    .image-placeholder {
+      width: 100%; border-radius: var(--radius);
+      background: var(--bg-card); border: 1px dashed var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 0.78rem; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 70px 20px; margin: 32px 0;
+    }
+    .case-image {
+      width: 100%; border-radius: var(--radius);
+      border: 1px solid var(--border); margin: 32px 0; display: block;
+    }
+
+    /* OUTCOMES */
+    .outcomes-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 24px 0;
+    }
+    .outcome-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .outcome-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; color: var(--gold); line-height: 1; margin-bottom: 6px;
+    }
+    .outcome-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+
+    /* BACK LINK */
+    .back-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.8rem; color: var(--gold); letter-spacing: 0.06em;
+      margin-top: 60px; margin-bottom: 10px;
+    }
+    .back-link:hover { color: var(--gold-light); }
+    .back-link::before { content: '←'; }
+
+    /* FOOTER */
+    footer {
+      background: var(--nav-bg);
+      border-top: 1px solid var(--border); padding: 36px 40px; margin-top: 80px;
+    }
+    .footer-inner {
+      max-width: 960px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    }
+    .footer-logo { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.8rem; color: var(--gold-light); }
+    .footer-tagline { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+    .footer-links { display: flex; gap: 32px; list-style: none; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; }
+    .footer-links a:hover { color: var(--gold-light); }
+
+    @media (max-width: 600px) {
+      .meta-row { gap: 22px; }
+      .outcomes-grid, .findings-grid, .participant-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html"><img src="/images/logo.png" alt="TLC logo" class="nav-logo" /></a>
+      <ul class="nav-links">
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#notes">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="breadcrumb">
+    <a href="index.html">Home</a><span>›</span>
+    <a href="index.html#work">Work</a><span>›</span>
+    PPORA Research Report
+  </div>
+
+  <main class="container">
+
+    <section class="case-hero">
+      <p class="case-eyebrow">UX Research</p>
+      <h1 class="case-title">PPORA Research Report</h1>
+      <p class="case-subtitle">
+        Conducted end-to-end user experience research for the Pikes Peak Outdoor Recreation Alliance (PPORA) Data Hub — known as the Outdoor Pikes Peak Initiative (OPPI). Using persona development, journey mapping, and moderated usability testing with three participants, the report surfaced critical barriers in navigation, terminology, and layout clarity, and delivered evidence-based recommendations to improve the platform's accessibility and reach.
+      </p>
+    </section>
+
+    <!-- Meta -->
+    <div class="meta-row">
+      <div class="meta-item">
+        <span class="meta-label">Role</span>
+        <span class="meta-value">UX Researcher &amp; Report Author</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Client</span>
+        <span class="meta-value">Pikes Peak Outdoor Recreation Alliance</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Participants</span>
+        <span class="meta-value">3</span>
+      </div>
+    </div>
+
+    <!-- Objectives -->
+    <div class="deliverables">
+      <p class="case-eyebrow" style="margin-bottom:14px;">Research Objectives</p>
+      <ul>
+        <li>Investigate how intended users engage with the OPPI Data Hub to locate and interpret natural resource data</li>
+        <li>Develop a user persona and journey map grounded in real user behaviors and pain points</li>
+        <li>Conduct moderated usability testing with three participants across diverse backgrounds</li>
+        <li>Identify key friction points in navigation, terminology, and visual layout</li>
+        <li>Deliver actionable, evidence-based recommendations to PPORA stakeholders</li>
+      </ul>
+    </div>
+
+    <!-- Background -->
+    <h2 class="section-head">Background</h2>
+    <p>The Pikes Peak Outdoor Recreation Alliance (PPORA) maintains the Outdoor Pikes Peak Initiative (OPPI) Data Hub — a GIS-based platform providing natural resource data for the Pikes Peak region, including fireshed information, wildlife exposure zones, and outdoor recreation resources.</p>
+    <p>While the hub provides valuable datasets, early feedback suggested users encountered significant barriers related to navigation, jargon-heavy content, and overwhelming visual density. This research was commissioned to investigate those barriers and propose targeted improvements.</p>
+
+    <!-- User Persona -->
+    <h2 class="section-head">User Persona</h2>
+    <p>A composite persona was developed to represent the hub's primary audience — community members with general digital literacy but no prior GIS or data hub experience.</p>
+
+    <img src="/images/PPORA_Persona.png" alt="PPORA Persona" class="case-image" style="width: 100%;"/>
+
+    <div class="findings-grid">
+      <div class="finding-card">
+        <h3 class="finding-title">Goals</h3>
+        <p class="finding-desc">Stay engaged with local outdoor opportunities. Access reliable, easy-to-understand information about recreation, conservation, and community. Find statistics and maps without needing specialized knowledge.</p>
+      </div>
+      <div class="finding-card">
+        <h3 class="finding-title">Frustrations</h3>
+        <p class="finding-desc">Overly technical or jargon-heavy content. Unclear navigation requiring too many clicks. Dense maps or data without context that feels overwhelming.</p>
+      </div>
+    </div>
+
+    <!-- Journey Map -->
+    <h2 class="section-head">Journey Map</h2>
+    <p>A five-stage journey map was built around the persona's experience navigating the OPPI Data Hub — from landing on the homepage through to sharing findings with others. The map captured goals, actions, thoughts, pain points, emotional responses, and opportunities at each stage.</p>
+    
+    <img src="/images/PPORA_JourneyMap.png" alt="PPORA Journey Map" class="case-image" style="width: 100%;"/>
+
+    <!-- Participants -->
+    <h2 class="section-head">Testing Participants</h2>
+    <p>Three participants with deliberately diverse backgrounds were recruited to reflect the hub's broad intended audience — from a domain expert to a complete novice.</p>
+
+    <div class="participant-grid">
+      <div class="participant-card">
+        <p class="p-name">Dakoda</p>
+        <p class="p-role">Engineer — VESA</p>
+        <p class="p-detail">Age 24. Experience with data hubs. Very familiar with outdoor recreational sites. High GIS familiarity.</p>
+        <span class="p-time">⏱ 5 minutes</span>
+      </div>
+      <div class="participant-card">
+        <p class="p-name">Ami</p>
+        <p class="p-role">Food Service Worker</p>
+        <p class="p-detail">Age 22. No prior experience with data hubs. Some interest in outdoor recreation. Rarely uses natural resource data.</p>
+        <span class="p-time">⏱ 20 minutes</span>
+      </div>
+      <div class="participant-card">
+        <p class="p-name">Victoria</p>
+        <p class="p-role">UCCS Student</p>
+        <p class="p-detail">Age 19. Limited experience with data hubs but demonstrates curiosity. Rarely uses natural resource data.</p>
+        <span class="p-time">⏱ 16 minutes</span>
+      </div>
+    </div>
+
+    <!-- Testing Tasks -->
+    <h2 class="section-head">Testing Scenario &amp; Tasks</h2>
+    <p>Participants were asked to complete five tasks as Colorado Springs residents exploring the Natural Resources tab of the OPPI Data Hub:</p>
+
+    <div class="findings-grid">
+      <div class="finding-card">
+        <h3 class="finding-title">Task 1</h3>
+        <p class="finding-desc">Find the most recent data available about Firesheds.</p>
+      </div>
+      <div class="finding-card">
+        <h3 class="finding-title">Task 2</h3>
+        <p class="finding-desc">Explore information about the risks and rewards of firesheds.</p>
+      </div>
+      <div class="finding-card">
+        <h3 class="finding-title">Task 3</h3>
+        <p class="finding-desc">Consider how wildlife may be impacted by fireshed risks.</p>
+      </div>
+      <div class="finding-card">
+        <h3 class="finding-title">Task 4</h3>
+        <p class="finding-desc">Find the Natural Resource Data Hub and identify what information it provides.</p>
+      </div>
+      <div class="finding-card">
+        <h3 class="finding-title">Task 5</h3>
+        <p class="finding-desc">Explore the Fireshed Land Ownership map and extract insights from it.</p>
+      </div>
+      <div class="finding-card">
+        <h3 class="finding-title">Feedback Methods</h3>
+        <p class="finding-desc">Think-aloud during tasks (concurrent), post-task interview questions (retrospective), and researcher observation of errors, hesitations, and frustrations.</p>
+      </div>
+    </div>
+
+    <!-- Participant Findings -->
+    <h2 class="section-head">Participant Findings</h2>
+
+    <h3 class="section-sub">Dakoda</h3>
+    <div class="quote-block">
+      <p class="quote-text">"It'd be great if there was a search bar."</p>
+    </div>
+    <p>Dakoda completed all tasks in 5 minutes but quickly identified major structural flaws. He found overlapping elements, excessive scrolling, and unclear organization. Even as an experienced data hub user, he struggled with hidden links and missing search functionality.</p>
+
+    <table class="score-table">
+      <thead><tr><th>Metric</th><th>Score (0–5)</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Ease of Navigation</td><td class="score-num">1</td><td><div class="score-bar-wrap"><div class="score-bar"><div class="score-fill" style="width:20%"></div></div></div></td></tr>
+        <tr><td>Confidence in Completing Tasks</td><td class="score-num">2</td><td><div class="score-bar-wrap"><div class="score-bar"><div class="score-fill" style="width:40%"></div></div></div></td></tr>
+        <tr><td>Overall Use</td><td class="score-num">1</td><td><div class="score-bar-wrap"><div class="score-bar"><div class="score-fill" style="width:20%"></div></div></div></td></tr>
+        <tr><td>Overall Satisfaction</td><td class="score-num">0</td><td><div class="score-bar-wrap"><div class="score-bar"><div class="score-fill" style="width:0%"></div></div></div></td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="section-sub">Ami</h3>
+    <div class="quote-block">
+      <p class="quote-text">"I honestly didn't even know this link was here."</p>
+    </div>
+    <p>Ami spent 20 minutes on the site and found the layout disjointed and confusing. She appreciated the information but criticized the small scrollable boxes, poor use of space, and lack of context for links and maps. She frequently scrolled past critical content and misidentified the footer as more page content.</p>
+
+    <table class="score-table">
+      <thead><tr><th>Metric</th><th>Score (0–5)</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Ease of Navigation</td><td class="score-num">1</td><td><div class="score-bar-wrap"><div class="score-bar"><div class="score-fill" style="width:20%"></div></div></div></td></tr>
+        <tr><td>Confidence in Completing Tasks</td><td class="score-num">2.5</td><td><div class="score-bar-wrap"><div class="score-bar"><div class="score-fill" style="width:50%"></div></div></div></td></tr>
+        <tr><td>Overall Use</td><td class="score-num">1</td><td><div class="score-bar-wrap"><div class="score-bar"><div class="score-fill" style="width:20%"></div></div></div></td></tr>
+        <tr><td>Overall Satisfaction</td><td class="score-num">1</td><td><div class="score-bar-wrap"><div class="score-bar"><div class="score-fill" style="width:20%"></div></div></div></td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="section-sub">Victoria</h3>
+    <div class="quote-block">
+      <p class="quote-text">"This site has a lot of scrolling, and I didn't even see these tabs."</p>
+    </div>
+    <p>Victoria completed all five tasks in 16 minutes but expressed strong frustration throughout. She struggled to find key information, couldn't locate the definition of "fireshed," and found the interface cluttered, overly technical, and visually unappealing. She was the most vocal participant — providing some of the report's most actionable feedback.</p>
+
+    <table class="score-table">
+      <thead><tr><th>Metric</th><th>Score (0–5)</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Ease of Navigation</td><td class="score-num">1</td><td><div class="score-bar-wrap"><div class="score-bar"><div class="score-fill" style="width:20%"></div></div></div></td></tr>
+        <tr><td>Confidence in Completing Tasks</td><td class="score-num">1</td><td><div class="score-bar-wrap"><div class="score-bar"><div class="score-fill" style="width:20%"></div></div></div></td></tr>
+        <tr><td>Overall Use</td><td class="score-num">1</td><td><div class="score-bar-wrap"><div class="score-bar"><div class="score-fill" style="width:20%"></div></div></div></td></tr>
+        <tr><td>Overall Satisfaction</td><td class="score-num">0</td><td><div class="score-bar-wrap"><div class="score-bar"><div class="score-fill" style="width:0%"></div></div></div></td></tr>
+      </tbody>
+    </table>
+
+    <!-- Recommendations -->
+    <h2 class="section-head">Recommendations</h2>
+    <p>All three participants — regardless of experience level — encountered the same core barriers. These six recommendations target the most consistent and critical pain points.</p>
+
+    <div class="findings-grid">
+      <div class="finding-card">
+        <h3 class="finding-title">🗺️ Improve Navigation Structure</h3>
+        <p class="finding-desc">Reorganize the site into clear, distinct sections with consistent labeling and a simplified nav bar. Reduce overlapping items and excessive scrolling.</p>
+      </div>
+      <div class="finding-card">
+        <h3 class="finding-title">📖 Enhance Readability &amp; Visual Hierarchy</h3>
+        <p class="finding-desc">Apply larger legible fonts, concise paragraphs, and clear headers throughout. Make information easier to scan and reduce cognitive load.</p>
+      </div>
+      <div class="finding-card">
+        <h3 class="finding-title">💬 Clarify Data &amp; Terminology</h3>
+        <p class="finding-desc">Add plain-language definitions next to specialized terms like "fireshed" and "elk severe winter range" so all users can interpret data without prior domain knowledge.</p>
+      </div>
+      <div class="finding-card">
+        <h3 class="finding-title">🧹 Refine Visual Layout</h3>
+        <p class="finding-desc">Reduce visual clutter by improving alignment, grouping related elements, and removing unnecessary graphics. Balance white space to guide rather than confuse.</p>
+      </div>
+      <div class="finding-card">
+        <h3 class="finding-title">🔍 Add Search &amp; Filters</h3>
+        <p class="finding-desc">Implement a prominent search bar and filterable data categories so users can locate specific information efficiently without scrolling the entire page.</p>
+      </div>
+      <div class="finding-card">
+        <h3 class="finding-title">📄 Separate Content into Pages</h3>
+        <p class="finding-desc">Break the single long-scroll layout into individual pages with clear categories. Reduce scrolling fatigue and help users understand where they are in the site.</p>
+      </div>
+    </div>
+
+    <!-- Deliverable -->
+    <div class="callout-card">
+      <p class="callout-label">Final Deliverable</p>
+      <h3 class="callout-card-title">PPORA Data Hub — UX Research Report</h3>
+      <div style="margin-top:16px; display:flex; gap:32px; flex-wrap:wrap;">
+        <div>
+          <p class="callout-label">Format</p>
+          <p class="callout-value">20-Page Research Report (PDF)</p>
+        </div>
+        <div>
+          <p class="callout-label">Includes</p>
+          <p class="callout-value">Persona, Journey Map, 3 Usability Tests, Recommendations</p>
+        </div>
+        <div>
+          <p class="callout-label">Audience</p>
+          <p class="callout-value">PPORA Stakeholders &amp; Platform Developers</p>
+        </div>
+      </div>
+      <a href="/documents/PPORA Research Report.pdf" class="callout-badge" target="_blank">View Full Report →</a>
+    </div>
+
+    <!-- Outcomes -->
+    <h2 class="section-head">Outcomes</h2>
+    <p>The research delivered a complete, presentation-ready UX report to PPORA stakeholders — grounded in real user data across three diverse participants. The findings revealed that usability barriers were consistent regardless of technical background, making the case for fundamental structural improvements rather than surface-level fixes.</p>
+
+    <div class="outcomes-grid">
+      <div class="outcome-card">
+        <div class="outcome-num">3</div>
+        <div class="outcome-desc">Participants tested across diverse ages, occupations, and technical backgrounds</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">5</div>
+        <div class="outcome-desc">Scenario-based tasks designed to surface real navigation and comprehension barriers</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">6</div>
+        <div class="outcome-desc">Evidence-based recommendations delivered to PPORA stakeholders for platform improvement</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">20</div>
+        <div class="outcome-desc">Page report including persona, journey map, testing protocol, findings, and appendices</div>
+      </div>
+    </div>
+
+    <a href="index.html#work" class="back-link">Back to Work</a>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <p class="footer-logo">✦ Tatiana</p>
+        <p class="footer-tagline">Made with care, curiosity &amp; a cup of something warm.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/tatiana-choate/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="/documents/choate_resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        <li><a href="mailto:tatianachoate@gmail.com">Email Me</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>

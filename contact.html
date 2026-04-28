@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="/images/leaf.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TLC ✦ Contact Me </title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Playfair+Display:ital,wght@1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg:         #14180e;
+      --bg-card:    #1f2617;
+      --nav-bg:     #1a2210;
+      --about-bg:   #1c2414;
+      --gold:       #b2c94c;
+      --gold-light: #a4e27a;
+      --cream:      #f5f0e8;
+      --text:       #d4cebc;
+      --muted:      #848a72;
+      --border:     rgba(153, 201, 76, 0.2);
+      --radius:     10px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      background-image: url(/images/background.png);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.65;
+      overflow-x: hidden;
+      cursor: url("/images/cursor.png") 16 16, auto;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 28, 11, 0.742);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    nav, header, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 40px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .nav-logo {
+      display: block;
+      height: 44px;
+      width: auto;
+    }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    /* ── CONTACT PAGE ── */
+    .contact-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 80px 40px 100px;
+    }
+
+    .contact-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .contact-eyebrow::before { content: '✦  '; }
+
+    .contact-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      color: var(--gold-light);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .contact-subtitle {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.75;
+      margin-bottom: 48px;
+      max-width: 480px;
+    }
+
+    /* ── FORM ── */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    input, textarea, select {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 300;
+      width: 100%;
+      transition: border-color 0.2s;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--muted);
+      opacity: 0.7;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--gold);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 150px;
+      line-height: 1.65;
+    }
+
+    select {
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23848a72' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
+
+    select option {
+      background: var(--bg-card);
+      color: var(--cream);
+    }
+
+    .form-submit {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .btn-submit {
+      padding: 13px 32px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: #14180e;
+      font-weight: 500;
+    }
+    .btn-submit:hover { background: var(--gold-light); border-color: var(--gold-light); }
+
+    .form-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      position: relative;
+      z-index: 2;
+      margin: 0;
+    }
+
+    /* ── ALSO REACH ME ── */
+    .reach-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 48px 40px 80px;
+    }
+    .reach-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .reach-links {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .reach-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .reach-item-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .reach-item a {
+      font-size: 0.88rem;
+      color: var(--gold);
+      transition: color 0.2s;
+    }
+    .reach-item a:hover { color: var(--gold-light); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--nav-bg);
+      border-top: 1px solid var(--border);
+      padding: 36px 40px;
+    }
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.7rem;
+      color: var(--gold-light);
+    }
+    .footer-tagline {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .footer-links a:hover { color: var(--gold-light); }
+
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+      .contact-wrap { padding: 56px 24px 80px; }
+      .reach-wrap { padding: 40px 24px 60px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html"><img src="/images/logo.png" alt="TLC logo" class="nav-logo" /></a>
+      <ul class="nav-links">
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#notes">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- FORM SECTION -->
+  <main>
+    <div class="contact-wrap">
+
+      <p class="contact-eyebrow">Get in Touch</p>
+      <h1 class="contact-title">Let's work together.</h1>
+      <p class="contact-subtitle">
+        Whether you have a project in mind, a question, or just want to connect — I'd love to hear from you. Fill out the form and I'll get back to you as soon as I can.
+      </p>
+
+      <!--
+        FORMSPREE SETUP (free & takes 2 minutes):
+        1. Go to https://formspree.io and create a free account
+        2. Click "New Form" and name it
+        3. Copy your form ID (looks like: xpwzabcd)
+        4. Replace YOUR_FORM_ID below with your actual ID
+      -->
+      <form
+        class="contact-form"
+        action="https://formspree.io/f/mjgjpvkv"
+        method="POST"
+      >
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="First Last"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="name@example.com"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="subject">What's this about?</label>
+          <select id="subject" name="subject">
+            <option value="" disabled selected>Select a topic</option>
+            <option value="job">Job Opportunity</option>
+            <option value="freelance">Freelance Project</option>
+            <option value="collaboration">Collaboration</option>
+            <option value="question">General Question</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            placeholder="Tell me a bit about what you have in mind..."
+            required
+          ></textarea>
+        </div>
+
+        <!-- Honeypot spam trap — hidden from humans, bots fill it in -->
+        <input type="text" name="_gotcha" style="display:none" />
+
+        <!-- Redirect after submit — create a thank-you page or point to index -->
+        <input type="hidden" name="_next" value="https://yourdomain.com/thanks.html" />
+
+        <div class="form-submit">
+          <button type="submit" class="btn-submit">Send Message →</button>
+          <p class="form-note">I typically respond within 1–3 business days.</p>
+        </div>
+
+      </form>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- ALSO REACH ME -->
+    <div class="reach-wrap">
+      <p class="reach-label">Or reach me directly</p>
+      <div class="reach-links">
+        <div class="reach-item">
+          <span class="reach-item-label">Email</span>
+          <a href="mailto:tatianachoate@gmail.com">tatianachoate@gmail.com</a>
+        </div>
+        <div class="reach-item">
+          <span class="reach-item-label">LinkedIn</span>
+          <a href="https://www.linkedin.com/in/tatiana-choate/" target="_blank" rel="noopener">linkedin.com/in/tatiana-choate</a>
+        </div>
+        <div class="reach-item">
+          <span class="reach-item-label">Resume</span>
+          <a href="/documents/choate_resume.pdf" target="_blank" rel="noopener">Download PDF</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <p class="footer-logo">✦ Tatiana</p>
+        <p class="footer-tagline">Made with care, curiosity &amp; a cup of something warm.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/tatiana-choate/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="/documents/choate_resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        <li><a href="mailto:tatianachoate@gmail.com">Email Me</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>
